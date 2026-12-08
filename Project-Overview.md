@@ -9,12 +9,12 @@ This primary objective of this project is to create device that remaps USB keybo
 - [x] Implement primary functionality.
 - [ ] Forward LED/other signals (e.g. capslock LED signal) from the host computer to the input keyboard(s).
 - [ ] Pull remapping configuration from pre-set git remote repository when connected to the internet and/or via configurable keypress.
-- [ ] Custom configuration schema instead of keyd config schema.
+- [ ] Custom configuration schema instead of keyd config.
 - [ ] Toggleable "passthrough mode" where remapping is bypassed.
 
 ## Motivation
 
-I exclusively use a custom keyboard layout (based on dvorak) on my home computer. Whenever I use a computer anywhere else, I either switch the computer's configured keyboard layout to dvorak (which is suboptimal and often a hassle) or type embarrassingly slow while looking at the keyboard. I have always thought to myself, "it would be great to have a keyboard pre-configured with my layout so that I could use it on any computer." (I ignore nonsense thoughts like "I should learn how to type effectively on a standard QWERTY layout.") This class gave me the perfect excuse and resources to actually make that happen.
+I exclusively use a custom keyboard layout (based on dvorak) on my home computer. Whenever I use any other computer I either switch the computer's configured keyboard layout to dvorak (which is suboptimal and often a hassle) or type embarrassingly slow while looking at the keyboard. I have always thought it would be cool to have a keyboard pre-configured with my layout, so that I could use it on any computer. This class gave me the perfect excuse and resources to actually make that happen. *No, I have never thought it would be cool to re-learn how to type effectively on a standard QWERTY layout.*
 
 ## Project Description
 
