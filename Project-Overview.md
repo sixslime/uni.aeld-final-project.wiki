@@ -11,6 +11,7 @@ This primary objective of this project is to create a device that remaps USB key
 - [ ] Pull remapping configuration from pre-set git remote repository when connected to the internet and/or via configurable keypress.
 - [ ] Custom configuration schema instead of keyd config.
 - [ ] Toggleable "passthrough mode" where remapping is bypassed.
+- [ ] N key rollover (more than 6).
 
 ## Motivation
 
@@ -52,8 +53,8 @@ A custom **Yocto** Linux image intended for a **Raspberry Pi 4B** where **keyd**
      +--------------------------------------------------+
      | (remapper-bridge)        remapper-bridge.service |
      |  - EVIOCGRAB keyd's virt. keyboard (via evdev)   |
-     |  - Linux keycodes & events -> HID report format: |
-     |     [mods][00][k1][k2][k3][k4][k5][k6]           |
+     |  - Linux keycodes -> HID report format:          |
+     |  [ modbits | 0x0 | K1 | K2 | K3 | K4 | K5 | K6 ] |
      |  - write HID report to HID device                |
      +-------------------------+------------------------+
                                |  write() /dev/hidg0
@@ -120,20 +121,21 @@ ENABLE_DWC2_PERIPHERAL = "1"
 
 ## Source Code Organization
 
-- [Yocto repository](https://github.com/sixslime/uni.aeld-final-project.yocto)
-- [Application (remapper-bridge) repository](https://github.com/sixslime/uni.aeld-final-project.program)
+- [Yocto Repository (remapper-image)](https://github.com/sixslime/uni.aeld-final-project.yocto)
+- [Application Repository (remapper-bridge)](https://github.com/sixslime/uni.aeld-final-project.program)
 
 ## Team project members:
 
 [Ryan Taylor](https://github.com/sixslime)
 
 ## Schedule Page
-TODO
 
-## Design Decisions
+[Schedule Page](https://github.com/users/sixslime/projects/8/views/1)
 
-### Why Make a Bridge Program if Keyd Can Already Write Directly to HID?
-The bridge program affords me more customizable device behavior in the future, even though it is not demonstrated in the current state of the project. It also avoids a bug in keyd, where EAGAIN signals are ignored when writing asynchronously to a HID device, leading to dropped inputs on particularly slow HID devices (such as when using `dummy_hcd` on QEMU).
+## Design Q&A
 
-### Why Use Rust?
-I would like to have a future career in Rust development rather than C, and I thought this would be a good learning opportunity. Rust seemed like a reasonable choice given the scope and application of this project.
+### Why make a bridge program if keyd can already write directly to USB HID?
+The bridge program affords me more customizable device behavior in the future, even though it is not demonstrated in the current state of the project. It also avoids a bug in keyd in which the EAGAIN code is ignored when making non-blocking writes to a HID device, leading to dropped inputs on particularly slow HID devices (e.g. `dummy_hcd` on QEMU).
+
+### Why use Rust?
+I would like to have a career in Rust rather than C development, and I figured this would be a good learning opportunity. Rust seemed like a reasonable choice given the scope and application of this project.
