@@ -4,7 +4,7 @@
 
 This objective of this project is to create device that remaps USB keyboard input based on user-configuration and sends the remapped keyboard input through USB output. When this device is plugged into a host computer and USB keyboard, the host should recieve remapped key-presses as regular USB keyboard input--no dependency on the host computer's OS/software/configuration.
 
-### Strech Objectives
+- [x] Implement primary functionality.
 - [ ] Forward LED/other signals (e.g. capslock LED signal) from the host computer to the input keyboard(s).
 - [ ] Pull remapping configuration from pre-set git remote repository when connected to the internet (via ethernet).
 - [ ] Custom configuration schema instead of keyd config schema (would allow for more convenient control over device behavior).
