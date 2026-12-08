@@ -8,8 +8,8 @@ This primary objective of this project is to create device that remaps USB keybo
 
 - [x] Implement primary functionality.
 - [ ] Forward LED/other signals (e.g. capslock LED signal) from the host computer to the input keyboard(s).
-- [ ] Pull remapping configuration from pre-set git remote repository when connected to the internet (via ethernet).
-- [ ] Custom configuration schema instead of keyd config schema (would allow for more convenient control over device behavior).
+- [ ] Pull remapping configuration from pre-set git remote repository when connected to the internet and/or via configurable keypress.
+- [ ] Custom configuration schema instead of keyd config schema.
 - [ ] Toggleable "passthrough mode" where remapping is bypassed.
 
 ## Motivation
