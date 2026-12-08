@@ -1,12 +1,11 @@
 # Overview
 
-## Objectives
+## Objective
 
-This primary objective of this project is to create a device that remaps USB keyboard input based on user-configuration and sends the remapped keyboard input through USB output. When this device is plugged into a host computer and USB keyboard, the host should recieve remapped key-presses as regular USB keyboard input--no dependency on the host computer's OS/software/configuration.
+The primary objective of this project is to create a device that remaps USB keyboard input based on user-configuration and sends the remapped keyboard input through USB output. When this device is plugged into a host computer and USB keyboard, the host should recieve remapped key-presses as regular USB keyboard input--no dependency on the host computer's OS/software/configuration.
 
-### Checklist
+### Stretch Goals
 
-- [x] Implement primary functionality.
 - [ ] Forward LED/other signals (e.g. capslock LED signal) from the host computer to the input keyboard(s).
 - [ ] Pull remapping configuration from pre-set git remote repository when connected to the internet and/or via configurable keypress.
 - [ ] Custom configuration schema instead of keyd config.
@@ -19,7 +18,7 @@ I exclusively use a custom keyboard layout (based on dvorak) on my home computer
 
 ## Project Description
 
-A custom **Yocto** Linux image intended for a **Raspberry Pi 4B** where **keyd** (open-source program) intercepts and remaps input from any number of hot-pluggable keyboards. **remapper-bridge** (Rust program I wrote) then grabs keyd's virtual keyboard, converts Linux keycodes into USB HID reports, and writes them to a configfs HID gadget--such that the Pi's USB-C port shows up as an ordinary USB keyboard when connected to a host computer.
+A custom **Yocto** Linux image intended for a **Raspberry Pi 4B** where **keyd** (open-source program) intercepts and remaps input from any number of hot-pluggable keyboards. **remapper-bridge** (Rust program I wrote) then grabs keyd's output virtual keyboard, converts Linux keycodes into USB HID reports, and writes them to a configfs HID gadget such that the Pi's USB-C port shows up as an ordinary USB keyboard when connected to a host computer.
 
 ## System Architecture Diagram
 
@@ -112,6 +111,7 @@ ENABLE_DWC2_PERIPHERAL = "1"
 
 ## New Content
 
+- More advanced Yocto configuration.
 - Creating [systemd](https://systemd.io/) services.
 - Creating a USB HID boot-keyboard gadget (`/dev/hidg0`).
 - Using the Rust programming language.

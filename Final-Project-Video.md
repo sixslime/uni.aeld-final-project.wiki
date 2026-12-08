@@ -6,7 +6,7 @@ This page provides a video demo of the project.
 
 # Video Demo
 
-[Video Link](TODO)
+[Video Link](https://youtu.be/t_Btfd0OPsI)
 
 The video demonstrates:
 * Configuration format of keyd/remapper.
