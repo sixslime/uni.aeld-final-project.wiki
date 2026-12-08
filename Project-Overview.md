@@ -2,7 +2,7 @@
 
 ## Objectives
 
-This primary objective of this project is to create device that remaps USB keyboard input based on user-configuration and sends the remapped keyboard input through USB output. When this device is plugged into a host computer and USB keyboard, the host should recieve remapped key-presses as regular USB keyboard input--no dependency on the host computer's OS/software/configuration.
+This primary objective of this project is to create a device that remaps USB keyboard input based on user-configuration and sends the remapped keyboard input through USB output. When this device is plugged into a host computer and USB keyboard, the host should recieve remapped key-presses as regular USB keyboard input--no dependency on the host computer's OS/software/configuration.
 
 ### Checklist
 
@@ -14,11 +14,11 @@ This primary objective of this project is to create device that remaps USB keybo
 
 ## Motivation
 
-I exclusively use a custom keyboard layout (based on dvorak) on my home computer. Whenever I use any other computer I either switch the computer's configured keyboard layout to dvorak (which is suboptimal and often a hassle) or type embarrassingly slow while looking at the keyboard. I have always thought it would be cool to have a keyboard pre-configured with my layout, so that I could use it on any computer. This class gave me the perfect excuse and resources to actually make that happen. *No, I have never thought it would be cool to re-learn how to type effectively on a standard QWERTY layout.*
+I exclusively use a custom keyboard layout (based on dvorak) on my home computers. Whenever I use any other computer, I either switch the computer's configured keyboard layout to dvorak (which is suboptimal and a hassle) or type embarrassingly slow while looking at the keyboard. I have always thought it would be cool to have a keyboard pre-configured with my layout, so that I could use it on any computer. This class gave me the perfect excuse and resources to actually make that happen. *No, I have never thought it would be cool to re-learn how to type effectively on a standard QWERTY layout.*
 
 ## Project Description
 
-A **Raspberry Pi 4B** USB "middleman" device between USB keyboard(s) and a host computer, remapping keyboard input in hardware, so the host needs no software or drivers. The Pi runs a custom **Yocto** Linux image where **keyd** (open-source program) intercepts and remaps input from any number of hot-pluggable keyboards. **remapper-bridge** (Rust program I wrote) then grabs keyd's virtual keyboard, converts Linux keycodes into USB HID reports, and writes them to a configfs HID gadget. To the host, the Pi's USB-C port shows up as an ordinary USB keyboard.
+A custom **Yocto** Linux image intended for a **Raspberry Pi 4B** where **keyd** (open-source program) intercepts and remaps input from any number of hot-pluggable keyboards. **remapper-bridge** (Rust program I wrote) then grabs keyd's virtual keyboard, converts Linux keycodes into USB HID reports, and writes them to a configfs HID gadget--such that the Pi's USB-C port shows up as an ordinary USB keyboard when connected to a host computer.
 
 ## System Architecture Diagram
 
@@ -120,8 +120,8 @@ ENABLE_DWC2_PERIPHERAL = "1"
 
 ## Source Code Organization
 
-- [Application (remapper-bridge) repository](https://github.com/sixslime/uni.aeld-final-project.program)
 - [Yocto repository](https://github.com/sixslime/uni.aeld-final-project.yocto)
+- [Application (remapper-bridge) repository](https://github.com/sixslime/uni.aeld-final-project.program)
 
 ## Team project members:
 
