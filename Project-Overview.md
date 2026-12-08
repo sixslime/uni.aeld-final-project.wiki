@@ -51,7 +51,7 @@ A **Raspberry Pi 4B** USB "middleman" device between USB keyboard(s) and a host 
  USER                          v
      +--------------------------------------------------+
      | (remapper-bridge)        remapper-bridge.service |
-     |  - EVIOCGRAB keyd's virtual kbd (via evdev)      |
+     |  - EVIOCGRAB keyd's virt. keyboard (via evdev)   |
      |  - Linux keycodes & events -> HID report format: |
      |     [mods][00][k1][k2][k3][k4][k5][k6]           |
      |  - write HID report to HID device                |
@@ -60,27 +60,27 @@ A **Raspberry Pi 4B** USB "middleman" device between USB keyboard(s) and a host 
 -------------------------------|-----------------------------------------------------
  KERNEL                        v
      f_hid function  <-- configfs gadget "remapper" (libcomposite)
-          |                  created by usb-gadget-keyboard.service
+          |              (created by usb-gadget-keyboard.service)
           v
-     dwc2 UDC  fe980000.usb   (dtoverlay=dwc2,dr_mode=peripheral config)
-          |
+     dwc2 UDC fe980000.usb  (dtoverlay=dwc2,dr_mode=peripheral config)
+          | 
 ==========|==========================================================================
-          v  USB-C (data & power)
+          v  USB-C (data out, power in)
   +--------------------+
   |   Host computer    |   sees "Remapper Keyboard" (1d6b:0104)
   |  stock HID driver  |   as a plain boot-protocol keyboard
   +--------------------+
 
- SYSTEMD BOOT ORDER:
-   usb-gadget-keyboard ──> keyd ──> remapper-bridge
-   (makes /dev/hidg0)               (needs hidg0, waits for keyd's virtual kbd)
+ SYSTEMD SERVICE ORDER:
+   usb-gadget-keyboard => keyd => remapper-bridge
+   (makes /dev/hidg0)             (needs hidg0, waits for keyd's virtual keyboard)
 
  DEBUG PATHS INCLUDED:
-   No-bridge mode ("KEYD_VKBD=usb-gadget" config opt.): 
+   No-bridge ("KEYD_VKBD=usb-gadget" config opt.): 
     keyd -> /dev/hidg0
-   QEMU mode:
-    QEMU usb-kbd -> keyd -> bridge -> hidg0 -> dummy_hcd -> loops back into the guest as 1d6b:0104
-        (keyd's config excludes that device so it can't feed back into itself)
+   QEMU:
+    QEMU usb-kbd -> ... -> hidg0 -> dummy_hcd -> loops back into the guest as 1d6b:0104
+        (keyd config excludes 1d6b:0104 so it can't feed back into itself)
 ```
 
 ## Target Build System
